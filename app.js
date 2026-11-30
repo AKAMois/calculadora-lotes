@@ -53,7 +53,7 @@ function mostrarTrades() {
     let total = 0;
     let sumaRR = 0;
 
-    trades.forEach(trade => {
+    trades.forEach((trade, i) => {
         const row = document.createElement('tr');
         const campos = [trade.fecha, trade.par, trade.entrada, trade.salida, trade.rr, trade.resultadoTrade];
 
@@ -62,6 +62,13 @@ function mostrarTrades() {
             td.textContent = valor;
             row.appendChild(td);
         });
+
+        const tdAccion = document.createElement('td');
+        const boton = document.createElement('button');
+        boton.textContent = 'Borrar';
+        boton.addEventListener('click', () => borrarTrade(i));
+        tdAccion.appendChild(boton);
+        row.appendChild(tdAccion);
 
         tbody.appendChild(row);
         total += trade.resultadoTrade;
@@ -74,5 +81,11 @@ function mostrarTrades() {
         return;
     }
     stats.textContent = 'Resultado total: ' + total.toFixed(2) + ' € | R:R medio: ' + (sumaRR / trades.length).toFixed(2) + ' | Trades: ' + trades.length;
+}
+function borrarTrade(i) {
+    const trades = JSON.parse(localStorage.getItem('trades') || '[]');
+    trades.splice(i, 1);
+    localStorage.setItem('trades', JSON.stringify(trades));
+    mostrarTrades();
 }
 mostrarTrades();
