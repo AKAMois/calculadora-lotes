@@ -1,11 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Calculadora-risgo-Forex</title>
 </head>
 <body>
-    
+    <form>
+        <label for="balance">Balance:</label>
+        <input type="number" id="balance" name="balance" required step="any"><br><br>
+
+        <label for="riesgoPct">Riesgo (%):</label>
+        <input type="number" id="riesgoPct" name="riesgoPct" required step="any"><br><br>
+
+        <label for="pipsStop">Pips Stop:</label>
+        <input type="number" id="pipsStop" name="pipsStop" required step="any"><br><br>
+
+        <label for="valorPip">Valor Pip:</label>
+        <input type="number" id="valorPip" name="valorPip" required step="any"><br><br>
+
+        <button type="button" onclick="calcularLotes()">Calcular Lotes</button>
+    </form>
+    <p id="resultado"></p>
+    <script src="app.js"></script>
 </body>
 </html>
