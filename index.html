@@ -6,6 +6,8 @@
     <title>Calculadora-risgo-Forex</title>
 </head>
 <body>
+    <h1>Calculadora de Lotes y Gestión de Trades</h1>
+    <h2>Calculadora de Lotes</h2>
     <form>
         <label for="balance">Balance:</label>
         <input type="number" id="balance" name="balance" required step="any"><br><br>
@@ -21,7 +23,29 @@
 
         <button type="button" onclick="calcularLotes()">Calcular Lotes</button>
     </form>
-    <p id="resultado"></p>
+        <p id="resultado"></p>
+    <h2>Diario de Trades</h2>
+    <form>
+        <label for="fecha">Fecha:</label>
+        <input type="date" id="fecha" name="fecha" required><br><br>
+
+        <label for="par">Par de Divisas:</label>
+        <input type="text" id="par" name="par" required><br><br>
+
+        <label for="entrada">Entrada:</label>
+        <input type="number" id="entrada" name="entrada" required step="any"><br><br>
+
+        <label for="salida">Salida:</label>
+        <input type="number" id="salida" name="salida" required step="any"><br><br>
+        <label for="rr">R:R conseguido:</label>
+        <input type="number" id="rr" name="rr" required step="any"><br><br>
+
+        <label for="resultadoTrade">Resultado del Trade:</label>
+        <input type="number" id="resultadoTrade" name="resultadoTrade" required step="any"><br><br>
+
+        <button type="button" onclick="guardarTrade()">Guardar Trade</button>
+    </form>
+
     <script src="app.js"></script>
 </body>
 </html>

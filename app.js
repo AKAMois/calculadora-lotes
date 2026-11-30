@@ -21,3 +21,26 @@ document.getElementById('resultado').textContent = '';
 }
     document.getElementById('resultado').textContent = 'Lotes: ' + lotes;
 }
+function guardarTrade() {
+
+    const fecha = document.getElementById('fecha').value;
+    const entrada = parseFloat(document.getElementById('entrada').value);
+    const salida = parseFloat(document.getElementById('salida').value);
+    const rr = parseFloat(document.getElementById('rr').value);
+    const par = document.getElementById('par').value;
+    const resultadoTrade = parseFloat(document.getElementById('resultadoTrade').value);
+    if (fecha === '' || par === '' || !(entrada > 0) || !(salida > 0) || Number.isNaN(rr) || Number.isNaN(resultadoTrade)) {
+    return;
+}
+    const trade = {
+        fecha: fecha,
+        entrada: entrada,
+        salida: salida,
+        rr: rr,
+        par: par,
+        resultadoTrade: resultadoTrade}
+        const trades = JSON.parse(localStorage.getItem('trades') || '[]');
+    trades.push(trade);
+    localStorage.setItem('trades', JSON.stringify(trades));
+    console.log(trades);
+}
