@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculadora-risgo-Forex</title>
+    <title>Calculadora-riesgo-Forex</title>
 </head>
 <body>
     <h1>Calculadora de Lotes y Gestión de Trades</h1>
@@ -24,7 +24,7 @@
         <button type="button" onclick="calcularLotes()">Calcular Lotes</button>
     </form>
         <p id="resultado"></p>
-    <h2>Diario de Trades</h2>
+    <h2>Registrar un trade en el diario </h2>
     <form>
         <label for="fecha">Fecha:</label>
         <input type="date" id="fecha" name="fecha" required><br><br>
@@ -46,6 +46,24 @@
         <button type="button" onclick="guardarTrade()">Guardar Trade</button>
     </form>
 
+    <h2>Diario de Trades</h2>
+    <table id="diarioTrades">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Par de Divisas</th>
+                <th>Entrada</th>
+                <th>Salida</th>
+                <th>R:R conseguido</th>
+                <th>Resultado del Trade</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpoTabla">
+            <!-- Los trades se agregarán aquí dinámicamente -->
+        </tbody>
+    </table>
+    <h2>Estadísticas</h2>
+    <p id="estadisticas"></p>
     <script src="app.js"></script>
 </body>
 </html>

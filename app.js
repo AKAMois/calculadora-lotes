@@ -43,4 +43,36 @@ function guardarTrade() {
     trades.push(trade);
     localStorage.setItem('trades', JSON.stringify(trades));
     console.log(trades);
+    mostrarTrades();
 }
+
+function mostrarTrades() {
+    const trades = JSON.parse(localStorage.getItem('trades') || '[]');
+    const tbody = document.getElementById('cuerpoTabla');
+    tbody.innerHTML = '';
+    let total = 0;
+    let sumaRR = 0;
+
+    trades.forEach(trade => {
+        const row = document.createElement('tr');
+        const campos = [trade.fecha, trade.par, trade.entrada, trade.salida, trade.rr, trade.resultadoTrade];
+
+        campos.forEach(valor => {
+            const td = document.createElement('td');
+            td.textContent = valor;
+            row.appendChild(td);
+        });
+
+        tbody.appendChild(row);
+        total += trade.resultadoTrade;
+        sumaRR += trade.rr;
+    });
+
+    const stats = document.getElementById('estadisticas');
+    if (trades.length === 0) {
+        stats.textContent = 'Aún no hay trades.';
+        return;
+    }
+    stats.textContent = 'Resultado total: ' + total.toFixed(2) + ' € | R:R medio: ' + (sumaRR / trades.length).toFixed(2) + ' | Trades: ' + trades.length;
+}
+mostrarTrades();
