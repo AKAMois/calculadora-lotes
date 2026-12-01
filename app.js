@@ -81,6 +81,7 @@ function mostrarTrades() {
         return;
     }
     stats.textContent = 'Resultado total: ' + total.toFixed(2) + ' € | R:R medio: ' + (sumaRR / trades.length).toFixed(2) + ' | Trades: ' + trades.length;
+    boton.addEventListener('click', () => borrarTrade(i));
 }
 function borrarTrade(i) {
     const trades = JSON.parse(localStorage.getItem('trades') || '[]');
