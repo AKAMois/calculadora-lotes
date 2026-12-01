@@ -69,6 +69,7 @@ function mostrarTrades() {
         const tdAccion = document.createElement('td');
         const boton = document.createElement('button');
         boton.textContent = 'Borrar';
+        boton.className = 'btn btn-outline-danger btn-sm';
         boton.addEventListener('click', () => borrarTrade(i));
         tdAccion.appendChild(boton);
         row.appendChild(tdAccion);
