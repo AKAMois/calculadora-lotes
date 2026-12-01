@@ -53,6 +53,8 @@ function mostrarTrades() {
     let total = 0;
     let sumaRR = 0;
     let ganadores = 0;
+    let mejor = -Infinity;
+    let peor = Infinity;
 
     trades.forEach((trade, i) => {
         const row = document.createElement('tr');
@@ -77,6 +79,12 @@ function mostrarTrades() {
         if (trade.resultadoTrade > 0) {
             ganadores++;
         }
+        if (trade.resultadoTrade > mejor) {
+            mejor = trade.resultadoTrade;
+        }
+        if (trade.resultadoTrade < peor) {
+            peor = trade.resultadoTrade;
+        }
     });
 
     const stats = document.getElementById('estadisticas');
@@ -85,7 +93,7 @@ function mostrarTrades() {
         return;
     }
     const aciertos = ganadores / trades.length * 100;
-    stats.textContent = 'Resultado total: ' + total.toFixed(2) + ' € | R:R medio: ' + (sumaRR / trades.length).toFixed(2) + ' | Aciertos: ' + aciertos.toFixed(0) + '% | Trades: ' + trades.length;
+    stats.textContent = 'Resultado total: ' + total.toFixed(2) + ' € | R:R medio: ' + (sumaRR / trades.length).toFixed(2) + ' | Aciertos: ' + aciertos.toFixed(0) + '% | Trades: ' + trades.length + ' | Mejor trade: ' + mejor.toFixed(2) + ' € | Peor trade: ' + peor.toFixed(2) + ' €';
 }
 function borrarTrade(i) {
     const trades = JSON.parse(localStorage.getItem('trades') || '[]');
