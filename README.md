@@ -1,25 +1,22 @@
 # Calculadora de riesgo y diario de trades
 
-Calculadora de lotes para forex y diario de operaciones, hecho con HTML, JavaScript y Bootstrap.
+Calcula cuántos lotes abrir según tu riesgo y registra cada operación para ver tus estadísticas (resultado total, R:R medio, % de aciertos, mejor y peor trade).
 
-**Demo:** https://akamois.github.io/calculadora-lotes/
+**Demo:** [[URL de GitHub Pages](https://akamois.github.io/calculadora-lotes/)]
+**Backend:** [diario-trades-api](https://github.com/AKAMois/diario-trades-api) (Laravel + MySQL)
 
-## Qué hace
-- Calcula los lotes según balance, % de riesgo, pips de stop y valor del pip.
-- Guarda trades en el diario y permite borrarlos.
-- Muestra resultado total, R:R medio, % de aciertos y mejor y peor trade.
+## Funciones
+
+- Calculadora de lotes según balance, riesgo %, pips de stop y valor del pip
+- Diario de trades: crear y borrar operaciones guardadas en una API REST
+- Estadísticas automáticas a partir de los trades
 
 ## Tecnologías
-HTML, JavaScript (vanilla), Bootstrap 5 y localStorage.
 
-## Cómo usarlo
-Clona el repo y abre `index.html` en el navegador. No necesita instalación.
+HTML · CSS · Bootstrap · JavaScript (fetch) · API REST en Laravel
 
-```bash
-git clone https://github.com/AKAMois/calculadora-lotes.git
-```
+> La demo es pública: no introduzcas datos reales, porque los trades los ve cualquiera.
 
-## Limitaciones y siguientes pasos
-- Los datos viven en `localStorage`, así que son de cada navegador y dispositivo.
-- Pendiente: editar trades y exportar a CSV.
-- Siguiente fase: backend con Laravel y SQLite para guardar los datos de forma permanente.
+## Próximas mejoras
+
+Editar trades, filtrar por fechas y login por usuario.
